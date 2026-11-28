@@ -69,6 +69,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
       lgaId: initialCommissionId ? undefined : initialLgaId || "",
       commissionId: initialCommissionId || "",
       homeLga: "",
+      rankId: "",
       departmentId: "",
       phoneNumber: "",
       sgl: 1,
@@ -111,6 +112,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
           lgaId: commissionId ? "" : (staffToEdit.lga?.id || staffToEdit.lgaId || ""),
           commissionId,
           homeLga: staffToEdit.homeLga || "",
+          rankId: typeof staffToEdit.rank === 'object' ? (staffToEdit.rank as any)?.id || "" : "",
           departmentId: typeof staffToEdit.department === 'object' ? (staffToEdit.department as any).id : "",
           phoneNumber: staffToEdit.phoneNumber || "",
           sgl: staffToEdit.sgl || 1,
@@ -132,6 +134,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
           lgaId: initialCommissionId ? undefined : initialLgaId || "",
           commissionId: initialCommissionId || "",
           homeLga: "",
+          rankId: "",
           departmentId: "",
           phoneNumber: "",
           sgl: 1,
@@ -397,6 +400,9 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
               <h3 className="font-semibold text-lg">Employment Details</h3>
               {renderField('departmentId', 'Department', 'select',
                 departments.map((d: any) => ({ value: d.id, label: d.name })), true
+              )}
+              {renderField('rankId', 'Rank', 'select',
+                ranks.map((r: any) => ({ value: r.id, label: r.name }))
               )}
               {renderField('sgl', 'SGL', 'number', undefined, true)}
             </div>

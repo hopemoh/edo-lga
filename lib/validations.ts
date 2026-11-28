@@ -12,6 +12,7 @@ const staffBaseSchema = z.object({
   lgaId: z.string().min(1).optional(),
   commissionId: z.string().min(1).optional(),
   homeLga: z.string().optional(),
+  rankId: z.string().optional(),
   departmentId: z.string().min(1, "Department is required"),
   phoneNumber: z.string().min(10, "Phone number must be at least 10 digits"),
   sgl: z.coerce.number().min(1, "SGL is required"),
