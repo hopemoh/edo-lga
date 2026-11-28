@@ -66,7 +66,7 @@ export async function parseExcelFile(
         row.qualifications ||
         "",
       lgaOfOrigin:
-        row.__EMPTY_11 || row["LGA of Origin"] || row.lgaOfOrigin || "",
+        row.__EMPTY_11 || row["LGA of Origin"] || row.lgaOfOrigin || row.lga || row.LGA || "",
       phoneNumber: (
         row.__EMPTY_12 ||
         row["Phone Number"] ||
