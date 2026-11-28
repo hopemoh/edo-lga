@@ -26,6 +26,7 @@ export interface Staff {
   dateOfConf: Date;
   dateOfPresentAppt: Date;
   lgaOfOrigin: string;
+  homeLga?: string | null;
   phoneNumber: string;
   proposedRetirementAge: string | null;
   proposedRetirementByAppt: string | null;

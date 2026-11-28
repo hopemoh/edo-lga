@@ -131,6 +131,7 @@ export const staff = pgTable(
     id: text("id").primaryKey(),
     lgaId: text("lgaId")
       .references(() => lgas.id, { onDelete: "cascade" }),
+    homeLga: text("homeLga"),
     serialNumber: integer("serialNumber").notNull().unique(),
     name: text("name").notNull(),
     sex: text("sex").notNull(),
@@ -401,8 +402,8 @@ export const delegations = pgTable(
   "delegations",
   {
     id: text("id").primaryKey(),
-    delegatorId: text("delegatorId").notNull().references(() => staff.id),
-    delegateId: text("delegateId").notNull().references(() => staff.id),
+    delegatorId: text("delegatorId").references(() => staff.id, { onDelete: "set null" }),
+    delegateId: text("delegateId").references(() => staff.id, { onDelete: "set null" }),
     isActive: boolean("isActive").notNull().default(true),
     createdAt: timestamp("createdAt").notNull().defaultNow(),
     revokedAt: timestamp("revokedAt"),
@@ -610,7 +611,7 @@ export const disciplinaryCasesRelations = relations(
 export const offices = pgTable("offices", {
   id: text("id").primaryKey(),
   name: officeNameEnum("name").notNull(),
-  staffId: text("staff_id").references(() => staff.id),
+  staffId: text("staff_id").references(() => staff.id, { onDelete: "set null" }),
   isActive: boolean("is_active").default(true).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   revokedAt: timestamp("revoked_at"),

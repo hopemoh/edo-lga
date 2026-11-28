@@ -215,6 +215,10 @@ export default function StaffDetailModal({ staff, onClose, onUpdate, onEdit }: S
                 <p className="font-medium text-sm">{typeof staff.department === 'object' ? staff.department.name : staff.department || 'N/A'}</p>
               </div>
               <div className="bg-muted/30 rounded-lg p-3">
+                <p className="text-xs text-muted-foreground flex items-center gap-1 mb-1"><MapPin className="w-3 h-3" /> LGA of Origin</p>
+                <p className="font-medium text-sm">{staff.homeLga || 'N/A'}</p>
+              </div>
+              <div className="bg-muted/30 rounded-lg p-3">
                 <p className="text-xs text-muted-foreground flex items-center gap-1 mb-1"><Award className="w-3 h-3" /> SGL</p>
                 <p className="font-medium text-sm">{(staff as any).sgl || 'N/A'}</p>
               </div>

@@ -15,9 +15,10 @@ interface FileUploadModalProps {
   onClose: () => void
   onImport: (staff: Staff[]) => void
   lgaId: string
+  lgaName?: string
 }
 
-export default function FileUploadModal({ open, onClose, onImport, lgaId }: FileUploadModalProps) {
+export default function FileUploadModal({ open, onClose, onImport, lgaId, lgaName }: FileUploadModalProps) {
   const [isDragging, setIsDragging] = useState(false)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -172,6 +173,11 @@ export default function FileUploadModal({ open, onClose, onImport, lgaId }: File
           <DialogTitle>Import Staff Members</DialogTitle>
           <DialogDescription>Upload an Excel file to bulk create staff data</DialogDescription>
         </DialogHeader>
+
+        <div className="rounded-md bg-muted/40 px-3 py-2 text-sm">
+          Staff will be created in <strong>{lgaName || "the selected LGA"}</strong>, the one you chose in the side menu.
+          The LGA column in the sheet is treated as staff data and does not change the assignment.
+        </div>
 
         <div className="space-y-4">
           {/* File Upload Area */}
