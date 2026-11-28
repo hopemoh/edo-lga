@@ -162,6 +162,7 @@ export async function POST(request: NextRequest) {
     const {
       lgaId,
       commissionId,
+      homeLga,
       name,
       sex,
       departmentId,
@@ -215,6 +216,7 @@ export async function POST(request: NextRequest) {
         id: staffId,
         lgaId: lgaId || null,
         commissionId: commissionId || null,
+        homeLga: homeLga || null,
         serialNumber,
         name,
         sex,

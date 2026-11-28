@@ -68,6 +68,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
       sex: "M",
       lgaId: initialCommissionId ? undefined : initialLgaId || "",
       commissionId: initialCommissionId || "",
+      homeLga: "",
       departmentId: "",
       phoneNumber: "",
       sgl: 1,
@@ -90,6 +91,9 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
 
   const isFormDisabled = Boolean(isEditing && staffToEdit && !hasApprovedRequest)
 
+  // On create, the LGA or commission chosen in the side menu is the assignment.
+  const fixedAssignment = !isEditing && Boolean(initialLgaId || initialCommissionId)
+
   useEffect(() => {
     if (open) {
       if (isEditing && staffToEdit) {
@@ -106,6 +110,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
           sex: (staffToEdit.sex || "M") as "M" | "F",
           lgaId: commissionId ? "" : (staffToEdit.lga?.id || staffToEdit.lgaId || ""),
           commissionId,
+          homeLga: staffToEdit.homeLga || "",
           departmentId: typeof staffToEdit.department === 'object' ? (staffToEdit.department as any).id : "",
           phoneNumber: staffToEdit.phoneNumber || "",
           sgl: staffToEdit.sgl || 1,
@@ -126,6 +131,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
           sex: "M",
           lgaId: initialCommissionId ? undefined : initialLgaId || "",
           commissionId: initialCommissionId || "",
+          homeLga: "",
           departmentId: "",
           phoneNumber: "",
           sgl: 1,
@@ -244,9 +250,10 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
     label: string,
     type: 'text' | 'select' | 'date' | 'textarea' | 'number' = 'text',
     options?: { value: string; label: string }[],
-    required: boolean = false
+    required: boolean = false,
+    forceDisabled: boolean = false
   ) => {
-    const editable = isFieldEditable(fieldName)
+    const editable = !forceDisabled && isFieldEditable(fieldName)
     const isHighlighted = isEditing && editable && hasApprovedRequest
     const fieldError = (errors as any)[fieldName]
 
@@ -411,7 +418,7 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
                     setValue("lgaId", undefined)
                   }
                 }}
-                disabled={isFormDisabled}
+                disabled={isFormDisabled || fixedAssignment}
               >
                 <SelectTrigger id="assignmentType" className="w-full">
                   <SelectValue />
@@ -422,18 +429,31 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
                 </SelectContent>
               </Select>
               <p className="text-xs text-muted-foreground">
-                A staff member belongs to exactly one LGA or one commission.
+                {fixedAssignment
+                  ? "This assignment comes from your side menu selection and cannot be changed here."
+                  : "A staff member belongs to exactly one LGA or one commission."}
               </p>
             </div>
             {assignmentType === "lga" ? (
-              renderField('lgaId', 'LGA of Origin', 'select',
-                lgas.map((lga: any) => ({ value: lga.id, label: lga.name })), true
+              renderField('lgaId', 'Work LGA', 'select',
+                lgas.map((lga: any) => ({ value: lga.id, label: lga.name })), true, fixedAssignment
               )
             ) : (
               renderField('commissionId', 'Commission', 'select',
-                commissions.map((commission: any) => ({ value: commission.id, label: commission.name })), true
+                commissions.map((commission: any) => ({ value: commission.id, label: commission.name })), true, fixedAssignment
               )
             )}
+          </div>
+
+          {/* Origin is personal data, separate from the work assignment above */}
+          <div className="space-y-4">
+            <h3 className="font-semibold text-lg">Origin</h3>
+            {renderField('homeLga', 'LGA of Origin', 'select',
+              lgas.map((lga: any) => ({ value: lga.name, label: lga.name }))
+            )}
+            <p className="text-xs text-muted-foreground">
+              Where the staff member is from. This is not the LGA they work in.
+            </p>
           </div>
 
           {/* Dates */}

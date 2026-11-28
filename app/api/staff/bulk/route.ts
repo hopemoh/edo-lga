@@ -156,9 +156,12 @@ export async function POST(request: NextRequest) {
 
               const staffId = generateId();
 
+              // The LGA chosen in the side menu is authoritative. Any LGA value
+              // in the sheet is user data and never decides the assignment.
               await db.insert(staff).values({
                 id: staffId,
                 lgaId,
+                homeLga: data.lgaOfOrigin || null,
                 serialNumber: nextSerial++,
                 name: data.name.trim(),
                 sex: data.sex || "M",

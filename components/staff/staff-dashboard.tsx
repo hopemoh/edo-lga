@@ -424,6 +424,7 @@ export default function StaffDashboard() {
           onClose={() => setShowFileUpload(false)}
           onImport={() => staffQuery.refetch()}
           lgaId={selectedLGA.id}
+          lgaName={selectedLGA.name}
         />
       )}
 

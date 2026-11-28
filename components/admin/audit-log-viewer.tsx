@@ -41,6 +41,7 @@ const FIELD_LABELS: Record<string, string> = {
     proposedRetirementDate: "Prospective Retirement Date",
     rank: "Rank",
     department: "Department",
+    homeLga: "LGA of Origin",
     commissionId: "Commission",
     qualifications: "Qualifications",
     remark: "Remark",

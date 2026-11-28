@@ -114,6 +114,7 @@ export async function PUT(
     const {
       lgaId,
       commissionId,
+      homeLga,
       name,
       sex,
       departmentId,
@@ -165,6 +166,7 @@ export async function PUT(
       updateData.commissionId = commissionId;
       updateData.lgaId = null;
     }
+    if (homeLga !== undefined) updateData.homeLga = homeLga || null;
     if (name !== undefined) updateData.name = name;
     if (sex !== undefined) updateData.sex = sex;
     if (departmentId !== undefined) updateData.departmentId = departmentId;

@@ -11,6 +11,7 @@ const staffBaseSchema = z.object({
   sex: z.enum(["M", "F"], { required_error: "Sex is required" }),
   lgaId: z.string().min(1).optional(),
   commissionId: z.string().min(1).optional(),
+  homeLga: z.string().optional(),
   departmentId: z.string().min(1, "Department is required"),
   phoneNumber: z.string().min(10, "Phone number must be at least 10 digits"),
   sgl: z.coerce.number().min(1, "SGL is required"),
@@ -55,7 +56,7 @@ export const staffUpdateSchema = staffBaseSchema.partial().superRefine((data, ct
 const ALLOWED_CHANGE_FIELDS = [
   "name", "phoneNumber", "sex", "dateOfBirth", "dateOfFirstAppt",
   "dateOfConf", "dateOfPresentAppt", "sgl",
-  "rank", "department", "commissionId", "qualifications", "remark", "documentUrl",
+  "rank", "department", "commissionId", "homeLga", "qualifications", "remark", "documentUrl",
 ]
 
 export const changeRequestSchema = z.object({

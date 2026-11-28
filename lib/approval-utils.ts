@@ -77,9 +77,11 @@ export async function getDelegationInfo(userId: string): Promise<DelegationInfo>
   }
 
   // Look up delegator — could be a staff member or CHAIRMAN (external)
-  const delegator = await db.query.staff.findFirst({
-    where: eq(staff.id, active.delegatorId),
-  });
+  const delegator = active.delegatorId
+    ? await db.query.staff.findFirst({
+        where: eq(staff.id, active.delegatorId),
+      })
+    : null;
 
   // If delegator not found in staff, check if they're the CHAIRMAN office holder
   let delegatorName = delegator?.name;
@@ -92,7 +94,7 @@ export async function getDelegationInfo(userId: string): Promise<DelegationInfo>
 
   return {
     isDelegate: true,
-    delegatorId: active.delegatorId,
+    delegatorId: active.delegatorId ?? undefined,
     delegatorName,
   };
 }

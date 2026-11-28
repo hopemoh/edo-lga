@@ -42,6 +42,7 @@ const AVAILABLE_FIELDS: FieldOption[] = [
   { key: 'sgl', label: 'SGL', type: 'text' },
   { key: 'rank', label: 'Rank', type: 'select' },
   { key: 'department', label: 'Department', type: 'select' },
+  { key: 'homeLga', label: 'LGA of Origin', type: 'text' },
   { key: 'commissionId', label: 'Commission', type: 'select' },
   { key: 'qualifications', label: 'Qualifications', type: 'select' },
   { key: 'remark', label: 'Remark', type: 'text' },
@@ -96,6 +97,7 @@ export default function ChangeRequestModal({
       sgl: staff.sgl,
       rank: typeof staff.rank === 'object' ? staff.rank?.name : staff.rank,
       department: typeof staff.department === 'object' ? staff.department?.name : staff.department,
+      homeLga: staff.homeLga || '',
       commissionId: staff.commissionId || '',
       remark: staff.remark || '',
     })
@@ -232,6 +234,7 @@ export default function ChangeRequestModal({
       case 'sgl': return staff.sgl
       case 'rank': return typeof staff.rank === 'object' ? staff.rank?.name : staff.rank
       case 'department': return typeof staff.department === 'object' ? staff.department?.name : staff.department
+      case 'homeLga': return staff.homeLga || ''
       case 'commissionId': return staff.commissionId || ''
       case 'remark': return staff.remark || ''
       default: return ''

@@ -29,9 +29,11 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ delegation: null });
     }
 
-    const delegate = await db.query.staff.findFirst({
-      where: eq(staff.id, active.delegateId),
-    });
+    const delegate = active.delegateId
+      ? await db.query.staff.findFirst({
+          where: eq(staff.id, active.delegateId),
+        })
+      : null;
 
     return NextResponse.json({
       delegation: {
@@ -190,9 +192,11 @@ export async function DELETE(request: NextRequest) {
       .where(eq(delegations.id, existing.id));
 
     // Look up delegate name for audit
-    const revokedDelegate = await db.query.staff.findFirst({
-      where: eq(staff.id, existing.delegateId),
-    });
+    const revokedDelegate = existing.delegateId
+      ? await db.query.staff.findFirst({
+          where: eq(staff.id, existing.delegateId),
+        })
+      : null;
 
     await createAuditLog(
       "DELEGATION_REVOKED",
@@ -203,7 +207,7 @@ export async function DELETE(request: NextRequest) {
         delegateName: revokedDelegate?.name || "Unknown",
       },
       undefined,
-      existing.delegateId
+      existing.delegateId ?? undefined
     );
 
     // Log to activity log
