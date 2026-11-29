@@ -379,9 +379,27 @@ export default function StaffFormModal({ open, onClose, onSuccess, lgaId: initia
         <motion.form
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={handleSubmit(onSubmit, (formErrors) => {
+            const messages = Object.entries(formErrors)
+              .map(([field, value]) => `${field}: ${(value as { message?: string } | undefined)?.message || "invalid"}`)
+              .join("  ")
+            setError(`Could not submit. Check these fields: ${messages}`)
+          })}
+          noValidate
           className="space-y-6 antialiased"
         >
+          {Object.keys(errors).length > 0 && (
+            <div className="bg-destructive/10 border border-destructive/30 rounded-lg p-3 text-sm text-destructive">
+              <p className="font-medium mb-1">Check the highlighted fields:</p>
+              <p>
+                {Object.values(errors)
+                  .map((field) => (field as { message?: string } | undefined)?.message)
+                  .filter(Boolean)
+                  .join(" ")}
+              </p>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Basic Information */}
             <div className="space-y-4">
