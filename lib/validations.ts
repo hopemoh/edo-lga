@@ -18,8 +18,8 @@ const staffBaseSchema = z.object({
   sgl: z.coerce.number().min(1, "SGL is required"),
   dateOfBirth: z.string().min(1, "Date of birth is required"),
   dateOfFirstAppt: z.string().min(1, "First appointment date is required"),
-  dateOfConf: z.string().min(1, "Confirmation date is required"),
-  dateOfPresentAppt: z.string().min(1, "Present appointment date is required"),
+  dateOfConf: z.string().optional(),
+  dateOfPresentAppt: z.string().optional(),
   remark: z.string().optional(),
 })
 
