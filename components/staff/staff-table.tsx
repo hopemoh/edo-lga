@@ -43,8 +43,8 @@ export default function StaffTable({ staff, onUpdate, onEdit, isAdmin = false, c
                 <th className="px-4 py-3 text-left font-medium">Sex</th>
                 <th className="px-4 py-3 text-left font-medium">Department</th>
                 <th className="px-4 py-3 text-left font-medium">Rank</th>
-                <th className="px-4 py-3 text-left font-medium">Qualifications</th>
                 <th className="px-4 py-3 text-left font-medium">SGL</th>
+                <th className="px-4 py-3 text-left font-medium">Qualifications</th>
                 <th className="px-4 py-3 text-left font-medium">Actions</th>
               </tr>
             </thead>
