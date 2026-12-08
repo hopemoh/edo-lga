@@ -55,7 +55,7 @@ const sectionGroups = [
     sections: [
       { id: 'appointments', label: 'Appointments' },
       { id: 'posting', label: 'Posting' },
-      { id: 'promotions', label: 'Promotions' },
+      { id: 'promotions', label: 'Promotions/Advancement' },
       { id: 'conversion', label: 'Conversion' }
     ]
   },
